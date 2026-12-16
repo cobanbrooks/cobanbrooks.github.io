@@ -1,0 +1,42 @@
+---
+import Page from '../../layouts/Page.astro';
+---
+
+<Page title="Recorded talks · Coban Brooks" description="Recorded talks by Coban Brooks">
+	<h1 class="section-title">Recorded talks</h1>
+	<!-- Newest first. Add a talk by copying an item. -->
+	<ul class="talks">
+		<li>
+			<a href="https://x.com/cobanbrooks/status/2132232030758797493">Autonomous enzyme engineering</a> <span class="venue">NeurIPS, December&nbsp;2026</span>
+		</li>
+	</ul>
+</Page>
+
+<style>
+	/* Same gap below the name as the intro has on the home page */
+	.section-title {
+		margin-top: clamp(22px, 2vw, 25px);
+	}
+
+	/* Set like the publications list */
+	.talks {
+		margin: 0.9em 0 0;
+		padding: 0;
+		list-style: none;
+		color: var(--ink);
+		font-size: clamp(15px, 1.35vw, 17px);
+		font-weight: 500;
+		line-height: 1.6;
+		letter-spacing: 0.01em;
+	}
+
+	.talks li + li {
+		margin-top: 0.8em;
+	}
+
+	/* Where and when, beside the title, lighter and not underlined */
+	.venue {
+		font-weight: 400;
+		opacity: 0.7;
+	}
+</style>

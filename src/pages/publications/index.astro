@@ -1,0 +1,46 @@
+---
+import Page from '../../layouts/Page.astro';
+---
+
+<Page title="Publications · Coban Brooks" description="Publications by Coban Brooks">
+	<h1 class="section-title">Publications</h1>
+	<ul class="pubs">
+		<li>
+			<a href="https://www.biorxiv.org/content/10.64898/2026.08.14.744985v1">Learning protein function through autonomous experimental interaction</a> <span class="authors">Brooks&nbsp;C., Notin&nbsp;P., Romero&nbsp;P.A.</span>
+		</li>
+		<li>
+			<a href="https://doi.org/10.3390/biom13030404">Linker length drives heterogeneity of multivalent complexes of hub protein LC8 and transcription factor ASCIZ</a> <span class="authors">Walker&nbsp;D.R., Jara&nbsp;K.A., Rolland&nbsp;A.D., Brooks&nbsp;C., Hare&nbsp;W., Swansiger&nbsp;A.K., Reardon&nbsp;P.N., Prell&nbsp;J.S., Barbar&nbsp;E.J.</span>
+		</li>
+		<li>
+			<a href="https://doi.org/10.7554/elife.80217">Multivalency, autoinhibition, and protein disorder in the regulation of interactions of dynein intermediate chain with dynactin and the nuclear distribution protein</a> <span class="authors">Jara&nbsp;K.A., Loening&nbsp;N.M., Reardon&nbsp;P.N., Yu&nbsp;Z., Woonnimani&nbsp;P., Brooks&nbsp;C., Vesely&nbsp;C.H., Barbar&nbsp;E.J.</span>
+		</li>
+	</ul>
+</Page>
+
+<style>
+	/* Same gap below the name as the intro has on the home page */
+	.section-title {
+		margin-top: clamp(22px, 2vw, 25px);
+	}
+
+	.pubs {
+		margin: 0.9em 0 0;
+		padding: 0;
+		list-style: none;
+		color: var(--ink);
+		font-size: clamp(15px, 1.35vw, 17px);
+		font-weight: 500;
+		line-height: 1.6;
+		letter-spacing: 0.01em;
+	}
+
+	.pubs li + li {
+		margin-top: 0.8em;
+	}
+
+	/* Authors sit beside the title, lighter and not underlined */
+	.authors {
+		font-weight: 400;
+		opacity: 0.7;
+	}
+</style>

@@ -1,0 +1,95 @@
+---
+// Shared frame for every page: the centred column and the name with its
+// dot band. On the home page the name is the page's h1; on other pages it
+// links back home and the page supplies its own h1.
+import BaseHead from '../components/BaseHead.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+interface Props {
+	title?: string;
+	description?: string;
+	home?: boolean;
+}
+
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, home = false } = Astro.props;
+const Masthead = home ? 'h1' : 'p';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<main>
+			<Masthead class="masthead">
+				{home
+					? <span class="name">Coban Brooks</span>
+					: <a class="name" href="/">Coban Brooks</a>}
+				<span class="shade" aria-hidden="true"></span>
+			</Masthead>
+			<slot />
+		</main>
+	</body>
+</html>
+
+<style>
+	main {
+		/* A centred column; text inside stays left-aligned */
+		max-width: 640px;
+		margin: 0 auto;
+		padding: clamp(48px, 18vh, 200px) 24px 48px;
+	}
+
+	.masthead {
+		margin: 0;
+		color: var(--accent);
+		font-family: var(--serif);
+		font-weight: 500;
+		font-size: clamp(18px, 2.2vw, 28px);
+		line-height: 1.05;
+		/* Spacing fitted to the Grenette reference (see design doc) */
+		letter-spacing: 0.0175em;
+		word-spacing: -0.018em;
+		text-align: left;
+		/* Name, then a band of light-shade dots filling the rest of the column */
+		display: flex;
+		align-items: baseline;
+		gap: 0.3em;
+	}
+
+	.name {
+		flex: none;
+		white-space: nowrap;
+	}
+
+	/* On inner pages the name is a link home: no underline, it thickens on hover */
+	a.name {
+		text-decoration: none;
+	}
+
+	.shade {
+		/* A light-shade (░) texture: a staggered grid of square dots covering a
+		   quarter of the area. Drawn rather than typed so the dots stay square in
+		   every browser; fonts draw ░ in tall cells, which stretches the dots. */
+		--dot: round(nearest, 0.0625em, 1px); /* whole pixels, so dots stay crisp */
+		--tile: calc(var(--dot) * 4);
+		flex: 1;
+		min-width: 0;
+		align-self: baseline;
+		/* Baseline to cap height (Rowan's capitals are 0.7em tall), as an odd number
+		   of dot rows so a row of dots sits exactly on both the top and bottom edge */
+		height: calc(round(nearest, 0.69em + var(--dot), var(--dot) * 2) - var(--dot));
+	}
+
+	.shade::before {
+		content: '';
+		display: block;
+		height: 100%;
+		/* Only as many whole dot columns as fit, ending on a column of dots */
+		width: calc(round(down, 100% + var(--dot), var(--dot) * 2) - var(--dot));
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%238fa061'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%238fa061'/%3E%3C/svg%3E");
+		background-size: var(--tile) var(--tile);
+		background-repeat: repeat;
+	}
+</style>
