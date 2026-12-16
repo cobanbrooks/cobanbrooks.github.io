@@ -1,15 +1,43 @@
 ---
 import Page from '../../layouts/Page.astro';
+
+// The PDF lives in public/cv/. Rebuild it from work-docs/employment/cv-latex
+// (tectonic CV-web.tex) and copy CV-web.pdf over it to update.
+const pdf = '/cv/coban-brooks-cv.pdf';
 ---
 
-<Page title="CV · Coban Brooks" description="CV by Coban Brooks">
+<Page title="CV · Coban Brooks" description="CV of Coban Brooks">
 	<h1 class="section-title">CV</h1>
-	<!-- Content goes here -->
+	<p class="lede"><a href={pdf}>Download as PDF</a></p>
+
+	<!-- The CV itself, where the browser can show PDFs in the page; phones get the link above -->
+	<object class="cv" data={`${pdf}#navpanes=0&view=FitH`} type="application/pdf" aria-label="CV of Coban Brooks">
+		<p class="lede">Your browser can't show the CV here. <a href={pdf}>Open the PDF</a>.</p>
+	</object>
 </Page>
 
 <style>
 	/* Same gap below the name as the intro has on the home page */
 	.section-title {
 		margin-top: clamp(22px, 2vw, 25px);
+	}
+
+	/* Set like the intro on the home page */
+	.lede {
+		margin: 0.6em 0 0;
+		color: var(--ink);
+		font-size: clamp(15px, 1.35vw, 17px);
+		font-weight: 500;
+		line-height: 1.6;
+		letter-spacing: 0.01em;
+	}
+
+	/* A letter-size page, the width of the text column */
+	.cv {
+		display: block;
+		width: 100%;
+		aspect-ratio: 8.5 / 11;
+		margin: 1.2em 0 0;
+		border: 1px solid rgb(0 0 0 / 0.12);
 	}
 </style>
