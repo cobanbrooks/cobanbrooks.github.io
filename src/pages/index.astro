@@ -24,7 +24,8 @@ import Page from '../layouts/Page.astro';
 		<h2 class="section-title"><a href="/cv/">CV</a></h2>
 	</nav>
 
-	<!-- Profiles elsewhere, at the foot of the page. Add one by copying a line. -->
+	<!-- Contact, then profiles elsewhere, at the foot of the page. Add a profile by copying a line. -->
+	<p class="contact">You can contact me at cobanbrooks [at] gmail [dot] com, or:</p>
 	<ul class="profiles" aria-label="Elsewhere">
 		<li><a href="https://x.com/cobanbrooks">X</a></li>
 		<li><a href="https://www.linkedin.com/in/coban-brooks/">LinkedIn</a></li>
@@ -33,12 +34,22 @@ import Page from '../layouts/Page.astro';
 </Page>
 
 <style>
-	/* A short row of links at the foot of the page, set like the body text */
+	/* The contact line, set like the body text */
+	.contact {
+		margin: 2.5em 0 0;
+		color: var(--ink);
+		font-size: clamp(15px, 1.35vw, 17px);
+		font-weight: 500;
+		line-height: 1.6;
+		letter-spacing: 0.01em;
+	}
+
+	/* A short row of links under the contact line, set like the body text */
 	.profiles {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0 1.1em;
-		margin: 2.5em 0 0;
+		margin: 0.4em 0 0;
 		padding: 0;
 		list-style: none;
 		color: var(--ink);
