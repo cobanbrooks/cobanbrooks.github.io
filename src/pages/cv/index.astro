@@ -1,19 +1,28 @@
 ---
 import Page from '../../layouts/Page.astro';
+import { Image } from 'astro:assets';
 
-// The PDF lives in public/cv/. Rebuild it from work-docs/employment/cv-latex
-// (tectonic CV-web.tex) and copy CV-web.pdf over it to update.
+// The PDF lives in public/cv/ and its pages, as pictures, in src/assets/cv/.
+// To update: in work-docs/employment/cv-latex run `tectonic CV-web.tex`, copy
+// CV-web.pdf to public/cv/coban-brooks-cv.pdf, then re-render the page images.
 const pdf = '/cv/coban-brooks-cv.pdf';
+const pages = Object.values(
+	import.meta.glob<{ default: ImageMetadata }>('../../assets/cv/page-*.png', { eager: true }),
+).map((m) => m.default);
 ---
 
 <Page title="CV · Coban Brooks" description="CV of Coban Brooks">
 	<h1 class="section-title">CV</h1>
 	<p class="lede"><a href={pdf}>Download as PDF</a></p>
 
-	<!-- The CV itself, where the browser can show PDFs in the page; phones get the link above -->
-	<object class="cv" data={`${pdf}#navpanes=0&view=FitH`} type="application/pdf" aria-label="CV of Coban Brooks">
-		<p class="lede">Your browser can't show the CV here. <a href={pdf}>Open the PDF</a>.</p>
-	</object>
+	<!-- Each page of the CV as a picture; clicking one opens the PDF -->
+	<div class="cv">
+		{pages.map((page, i) => (
+			<a href={pdf} aria-label={`CV, page ${i + 1} of ${pages.length}, as a PDF`}>
+				<Image src={page} alt={i === 0 ? 'CV of Coban Brooks' : ''} widths={[600, 900, 1200, 1600]} sizes="(min-width: 700px) 640px, 100vw" loading={i === 0 ? 'eager' : 'lazy'} />
+			</a>
+		))}
+	</div>
 </Page>
 
 <style>
@@ -32,12 +41,23 @@ const pdf = '/cv/coban-brooks-cv.pdf';
 		letter-spacing: 0.01em;
 	}
 
-	/* A letter-size page, the width of the text column */
 	.cv {
+		display: grid;
+		gap: 14px;
+		margin: 1.2em 0 0;
+	}
+
+	/* Pages as sheets of paper: a hairline edge, no underline from the link style */
+	.cv a {
+		display: block;
+		background: none;
+		text-decoration: none;
+	}
+
+	.cv :global(img) {
 		display: block;
 		width: 100%;
-		aspect-ratio: 8.5 / 11;
-		margin: 1.2em 0 0;
+		height: auto;
 		border: 1px solid rgb(0 0 0 / 0.12);
 	}
 </style>
