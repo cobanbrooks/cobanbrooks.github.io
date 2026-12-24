@@ -24,6 +24,7 @@ const photos = (dir: string) =>
 
 <Page title="Photography · Coban Brooks" description="Film photographs by Coban Brooks">
 	<h1 class="section-title">Photography</h1>
+	<p class="lede">I like to take and develop film photos. Here are a few I like:</p>
 
 	<!-- One grid, no captions: the series only set the order -->
 	<div class="grid">
@@ -39,6 +40,16 @@ const photos = (dir: string) =>
 	/* Same gap below the name as the intro has on the home page */
 	.section-title {
 		margin-top: clamp(22px, 2vw, 25px);
+	}
+
+	/* Set like the Bookshelf line under its title */
+	.lede {
+		margin: 0.6em 0 0;
+		color: var(--ink);
+		font-size: clamp(15px, 1.35vw, 17px);
+		font-weight: 500;
+		line-height: 1.6;
+		letter-spacing: 0.01em;
 	}
 
 	/* Two columns; each photo keeps its own shape and the columns fill top to bottom */
